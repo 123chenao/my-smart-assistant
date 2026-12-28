@@ -139,12 +139,15 @@
 
 ## 8. 验收追踪
 
+当前测试总数：**27**（验收 8、边界 7、假模型 8、项目检查 4）。测试不访问网络；AI 相关测试通过 `tests/fakes.py` 注入 `FakeProvider`。
+
 | 验收组 | 主要测试 |
 |---|---|
-| F1 笔记 | `tests/test_acceptance.py::test_f1_notes_crud_without_model`；`tests/test_boundaries.py::test_note_validation_boundaries` |
-| F2 待办 | `tests/test_acceptance.py::test_f2_todos_crud_and_toggle_without_model`；`tests/test_boundaries.py::test_todo_due_date_boundaries` |
-| F3 对话 | `tests/test_acceptance.py::test_f3_chat_with_model_persists_history`；`tests/test_boundaries.py::test_chat_input_boundaries` |
-| F4 笔记问答 | `tests/test_acceptance.py::test_f4_chat_retrieves_relevant_note`；`tests/test_fake_model.py::test_fake_model_receives_system_prompt_notes_and_history` |
-| F5 抽取 | `tests/test_acceptance.py::test_f5_extract_preview_then_confirm`；`tests/test_boundaries.py::test_extract_item_count_and_text_boundaries`；`tests/test_fake_model.py::test_invalid_model_json_is_rejected`；`tests/test_fake_model.py::test_invalid_items_are_dropped_and_counted` |
-| F6 模式与安全 | `tests/test_acceptance.py::test_f6_health_modes_and_no_secrets`；`tests/test_fake_model.py::test_model_output_length_is_validated`；`tests/test_fake_model.py::test_demo_provider_works_offline` |
+| F1 笔记 | `tests/test_acceptance.py::test_f1_notes_crud_without_model`；`test_note_persists_across_app_restart`；`tests/test_boundaries.py::test_note_validation_boundaries` |
+| F2 待办 | `tests/test_acceptance.py::test_f2_todos_crud_and_toggle_without_model`；`tests/test_boundaries.py::test_todo_due_date_boundaries`；`test_todo_done_must_be_boolean` |
+| F3 对话 | `tests/test_acceptance.py::test_f3_chat_with_model_persists_history`；`tests/test_boundaries.py::test_chat_input_boundaries`；`tests/test_fake_model.py::test_provider_error_is_sanitized` |
+| F4 笔记问答 | `tests/test_acceptance.py::test_f4_chat_retrieves_relevant_note`；`tests/test_fake_model.py::test_fake_model_receives_system_prompt_notes_and_history`；`test_used_notes_are_limited_and_snippeted`；`test_retrieval_falls_back_to_recent_three_notes` |
+| F5 抽取 | `tests/test_acceptance.py::test_f5_extract_preview_then_confirm`；`tests/test_boundaries.py::test_extract_item_count_and_text_boundaries`；`test_extract_empty_text_is_rejected_without_calling_model`；`tests/test_fake_model.py::test_invalid_model_json_is_rejected`；`test_invalid_items_are_dropped_and_counted` |
+| F6 模式与安全 | `tests/test_acceptance.py::test_f6_health_modes_and_no_secrets`；`test_no_model_core_works_but_ai_returns_503`；`tests/test_fake_model.py::test_model_output_length_is_validated`；`test_demo_provider_works_offline`；`tests/test_project.py::test_safety_headers_on_page_and_api` |
+| 前端安全 | `tests/test_project.py::test_frontend_uses_text_content_not_inner_html`；`test_no_inline_script_or_style_in_page`；`test_example_env_has_no_secret_and_env_is_ignored` |
 | 缺失资源 | `tests/test_boundaries.py::test_missing_resources_return_404` |
